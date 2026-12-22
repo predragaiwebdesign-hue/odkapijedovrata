@@ -1,0 +1,11 @@
+{
+  "name": "odkapijedovrata-predlog",
+  "private": true,
+  "description": "Predlog početne strane za Od kapije do vrata (Iron & Stone), statički HTML + serverska funkcija za upite.",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "dev": "node server/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-production.mjs"
+  }
+}

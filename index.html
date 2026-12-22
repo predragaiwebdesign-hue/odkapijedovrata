@@ -2,14 +2,17 @@
 <html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Od kapije do vrata | Kamen, kovano gvožđe, vrata i PVC stolarija, Obrenovac</title>
 <meta name="description" content="Prirodni kamen, kapije i kovane ograde, vrata i PVC stolarija po meri. Izložbeni salon u Obrenovcu, isporuka i montaža širom Srbije.">
-<meta property="og:title" content="Od kapije do vrata">
-<meta property="og:description" content="Tamo gde dizajn ne poznaje rok trajanja. Izrada po meri, isporuka i montaža širom Srbije.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Od kapije do vrata">
+<meta property="og:title" content="Od kapije do vrata | Sve za vaš dom na jednom mestu">
+<meta property="og:description" content="Prirodni kamen, kovane kapije, vrata i PVC stolarija. Rešenja po meri, stručna montaža i isporuka širom Srbije.">
 <meta property="og:image" content="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom.webp">
 <meta property="og:locale" content="sr_RS">
 <meta name="theme-color" content="#161616">
+<!-- DEMO: GitHub Pages verzija ne sme da se indeksira. Produkcijski build (scripts/build-production.mjs) ovo menja u "index, follow". -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="https://odkapijedovrata.rs/wp-content/uploads/2025/07/odkapijedovrata-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +41,9 @@
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00"}
   ],
-  "areaServed": "RS",
+  "@id": "https://odkapijedovrata.rs/#business",
+  "description": "Prirodni kamen, kovane kapije i ograde, vrata i PVC stolarija po meri. Izložbeni salon u Obrenovcu, isporuka i montaža širom Srbije.",
+  "areaServed": {"@type": "Country", "name": "Srbija"},
   "sameAs": [
     "https://www.instagram.com/ironeandstone/",
     "https://www.facebook.com/iron.stone.420638/",
@@ -68,6 +73,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 8px)}
 body{margin:0;background:var(--stone);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
@@ -408,6 +414,65 @@ ul{margin:0;padding:0;list-style:none}
 .lb-stage img{animation:lbIn .45s var(--ease)}
 @keyframes lbIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 
+/* ---------- Faza 2: hero oznaka, linkovi kategorija ---------- */
+.hero-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--bronze);margin-bottom:1.1rem;animation-delay:.2s}
+.pillar-list a{text-decoration:none;color:inherit;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s var(--ease),color .2s}
+.pillar-list a:hover,.pillar-list a:focus-visible{color:var(--bronze-deep);background-size:100% 1px}
+.pillar-actions{display:grid;justify-items:start;gap:.7rem;margin-top:.5rem}
+.pillar-actions .text-link{justify-self:auto;margin:0}
+.text-link-quiet{color:var(--muted);border-bottom-color:rgba(22,22,22,.25)}
+.text-link-quiet:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.footer-cols h3 a{text-decoration:none;color:inherit}
+.footer-cols h3 a:hover{color:var(--ink)}
+.footer-bottom p a{color:inherit}
+.footer-bottom p a:hover{color:var(--ink)}
+
+/* ---------- Izdvojeni projekti (prikaz samo uz odobrene fotografije) ---------- */
+.projects{padding-block:clamp(4.5rem,9vw,8rem)}
+.project-grid{display:grid;gap:2.5rem 1.75rem}
+@media (min-width:640px){.project-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.project-grid{grid-template-columns:repeat(3,1fr)}}
+.project-media{aspect-ratio:4/3;overflow:hidden;background:var(--stone-2)}
+.project-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.project:hover .project-media img{transform:scale(1.04)}
+.project-body{display:grid;gap:.55rem;padding-top:1.1rem}
+.project-cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--bronze-deep)}
+.project-title{font-size:1.6rem}
+.project-desc{color:var(--muted);font-size:.96rem}
+.project-loc{font-size:.9rem;color:var(--muted)}
+.project-link{justify-self:start}
+
+/* ---------- Forma: grupe, stanja, zamka za botove ---------- */
+.form-group{border:0;margin:0;padding:0;display:grid;gap:1.1rem;min-width:0}
+.form-group + .form-group{margin-top:1rem;padding-top:1.6rem;border-top:1px solid var(--line-dark)}
+.form-group legend{padding:0;margin-bottom:.4rem;font-family:var(--serif);font-size:1.3rem;color:var(--stone)}
+.field.invalid select,.field.invalid textarea{border-bottom-color:#E08A6B}
+.field-file input[type=file]{padding:.6rem 0;border-bottom:1px dashed rgba(245,241,234,.35);cursor:pointer}
+.field-file input[type=file]::file-selector-button{font:inherit;font-size:.9rem;font-weight:600;margin-right:1rem;padding:.55rem 1rem;border:1px solid rgba(245,241,234,.45);border-radius:2px;background:transparent;color:var(--stone);cursor:pointer}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-demo{padding:.9rem 1rem;border:1px dashed rgba(184,135,70,.6);color:#E4DED4;font-size:.92rem;line-height:1.55}
+.form-demo a,.form-status a,.form-note a{color:var(--stone);text-underline-offset:3px}
+.form-demo a:hover,.form-status a:hover,.form-note a:hover{color:var(--bronze)}
+.form-status:focus{outline:none}
+.form-status.is-ok,.form-status.is-warn,.form-status.is-error{padding:.9rem 1rem;border-left:2px solid var(--bronze);background:rgba(184,135,70,.08);animation:fadeUp .6s var(--ease)}
+.form-status.is-error{border-left-color:#E08A6B;background:rgba(224,138,107,.08)}
+.form-status strong{color:var(--stone);font-weight:600}
+.btn[disabled]{opacity:.7;cursor:progress}
+.btn[aria-busy="true"] .btn-label::before{content:"";display:inline-block;width:14px;height:14px;margin-right:.6rem;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Mobilna traka za poziv i ponudu ---------- */
+.action-bar{display:none}
+@media (max-width:759px){
+  .action-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.55rem var(--gutter) calc(.55rem + env(safe-area-inset-bottom));padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right));background:rgba(22,22,22,.96);border-top:1px solid var(--line-dark);transition:transform .35s var(--ease),visibility .35s}
+  .action-bar.is-hidden,.nav-open .action-bar{transform:translateY(110%);visibility:hidden}
+  .ab-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;border-radius:2px;font-weight:600;font-size:.95rem;text-decoration:none}
+  .ab-btn svg{width:18px;height:18px}
+  .ab-call{border:1px solid rgba(245,241,234,.45);color:var(--stone)}
+  .ab-offer{background:var(--bronze);color:var(--ink)}
+  .site-footer{padding-bottom:calc(2rem + 64px + env(safe-area-inset-bottom))}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -465,16 +530,14 @@ ul{margin:0;padding:0;list-style:none}
 <section class="hero" aria-labelledby="hero-naslov">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-naslov" class="split">Od kapije do vrata, svaki detalj govori ko ste.</h1>
-      <p class="hero-lead fade-up">Biramo materijale koji traju generacijama. Priroda je stvorila snagu, a mi smo joj dali oblik bez roka trajanja.</p>
+      <p class="hero-label fade-up">Iron &amp; Stone · Obrenovac</p>
+      <h1 id="hero-naslov" class="split">Od kapije do vrata. Sve za vaš dom na jednom mestu.</h1>
+      <p class="hero-lead fade-up">Prirodni kamen, kovane kapije, vrata i PVC stolarija. Rešenja po meri, stručna montaža i isporuka širom Srbije.</p>
       <div class="hero-cta fade-up">
-        <a class="btn btn-bronze" href="#ponuda">Pogledajte ponudu
+        <a class="btn btn-bronze" href="#kontakt">Zatražite ponudu
           <svg data-arrow viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-ghost-light" href="tel:+381693935090">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 6.7 6.7l1.4-2.2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg>
-          Pozovite salon
-        </a>
+        <a class="btn btn-ghost-light" href="#galerija">Pogledajte radove</a>
       </div>
       <ul class="trust fade-up" aria-label="Zašto mi">
         <li>Izrada po meri</li>
@@ -486,7 +549,7 @@ ul{margin:0;padding:0;list-style:none}
 
     <div class="hero-media">
       <div class="hero-photo">
-        <img data-parallax="0.08" src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom.webp" alt="Porodična kuća sa fasadom od prirodnog kamena i kovanom kapijom" width="1200" height="600" fetchpriority="high">
+        <img data-parallax="0.08" src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom-768x384.webp 768w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom.webp 1200w" sizes="(min-width:960px) 52vw, 100vw" alt="Porodična kuća sa fasadom od prirodnog kamena i kovanom kapijom" width="1200" height="600" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -526,75 +589,91 @@ ul{margin:0;padding:0;list-style:none}
     <div class="pillars">
       <article class="pillar reveal" id="kamen">
         <a class="pillar-media" href="#galerija" data-filter-link="kamen" aria-label="Kamen: pogledajte radove u galeriji">
-          <img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-1024x1024.webp" alt="Zid obložen štanglicama od prirodnog kamena, travertin lešnik" width="1024" height="1024" loading="lazy">
+          <img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-768x768.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-300x300.webp 300w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-768x768.webp 768w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-1024x1024.webp 1024w" sizes="(min-width:1100px) 280px, (min-width:640px) 45vw, 100vw" alt="Zid obložen štanglicama od prirodnog kamena, travertin lešnik" width="1024" height="1024" loading="lazy">
         </a>
         <div class="pillar-body">
           <div class="pillar-top"><h3>Kamen</h3></div>
           <p>Prirodni lomljeni kamen, krečnjak i dolomit, stiže direktno iz kamenoloma. Za fasade, zidove i dvorišta koja lepo stare.</p>
           <ul class="pillar-list">
-            <li>Lomljeni kamen</li>
-            <li>Štanglice od prirodnog kamena</li>
-            <li>Dekorativni kamen i cigla</li>
-            <li>Dekorativna ciglica</li>
-            <li>Listele od prirodne cigle</li>
-            <li>Biber crep</li>
+            <li><a href="https://odkapijedovrata.rs/kamen/prirodni-kamen-lomljeni/">Lomljeni kamen</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/prirodni-kamen-stanglice/">Štanglice od prirodnog kamena</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/dekorativni-kamen-i-cigla/">Dekorativni kamen i cigla</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/dekorativna-ciglica/">Dekorativna ciglica</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/listele-od-prirodne-cigle/">Listele od prirodne cigle</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/biber-crep-2/">Biber crep</a></li>
           </ul>
-          <a class="text-link" href="#galerija" data-filter-link="kamen">Radovi od kamena</a>
+          <div class="pillar-actions">
+            <a class="text-link" href="https://odkapijedovrata.rs/kamen/">Sve o kamenu</a>
+            <a class="text-link text-link-quiet" href="#galerija" data-filter-link="kamen">Radovi u galeriji</a>
+            <a class="text-link text-link-quiet" href="#kontakt" data-category="Kamen">Ponuda za kamen</a>
+          </div>
         </div>
       </article>
 
       <article class="pillar reveal reveal-d1" id="metal">
         <a class="pillar-media" href="#galerija" data-filter-link="metal" aria-label="Metal i gvožđe: pogledajte radove u galeriji">
-          <img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5-755x1024.webp" alt="Kovani gelender sa floralnim ornamentima na unutrašnjem stepeništu" width="755" height="1024" loading="lazy">
+          <img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5-755x1024.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5-221x300.webp 221w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5-755x1024.webp 755w" sizes="(min-width:1100px) 280px, (min-width:640px) 45vw, 100vw" alt="Kovani gelender sa floralnim ornamentima na unutrašnjem stepeništu" width="755" height="1024" loading="lazy">
         </a>
         <div class="pillar-body">
           <div class="pillar-top"><h3>Metal i gvožđe</h3></div>
           <p>Kapije, kovane ograde i gelenderi po meri, kao i unikatni nameštaj. Svaki element izrađujemo za vaš prostor i vaše mere.</p>
           <ul class="pillar-list">
-            <li>Kapije i kovane ograde</li>
+            <li><a href="https://odkapijedovrata.rs/metal-gvozde/kapije-i-kovane-ograde/">Kapije i kovane ograde</a></li>
             <li>Gelenderi</li>
-            <li>Elementi od gvožđa</li>
-            <li>Nameštaj od metala i gvožđa</li>
-            <li>Metalna vrata i pregradni zidovi</li>
+            <li><a href="https://odkapijedovrata.rs/metal-gvozde/elementi-od-gvozda/">Elementi od gvožđa</a></li>
+            <li><a href="https://odkapijedovrata.rs/metal-gvozde/namestaj-od-metala-gvozda/">Nameštaj od metala i gvožđa</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/vrata-od-metala-i-pregradni-zidovi/">Metalna vrata i pregradni zidovi</a></li>
           </ul>
-          <a class="text-link" href="#galerija" data-filter-link="metal">Kapije i metal</a>
+          <div class="pillar-actions">
+            <a class="text-link" href="https://odkapijedovrata.rs/metal-gvozde/">Sve o metalu i gvožđu</a>
+            <a class="text-link text-link-quiet" href="#galerija" data-filter-link="metal">Radovi u galeriji</a>
+            <a class="text-link text-link-quiet" href="#kontakt" data-category="Metal i gvožđe">Ponuda za metal i gvožđe</a>
+          </div>
         </div>
       </article>
 
       <article class="pillar reveal reveal-d2" id="vrata">
         <a class="pillar-media" href="#galerija" data-filter-link="vrata" aria-label="Vrata: pogledajte radove u galeriji">
-          <img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata-1024x1024.webp" alt="Bela harmonika vrata između dnevne sobe i trpezarije" width="1024" height="1024" loading="lazy" class="crop-right">
+          <img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata-1024x1024.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata-768x768.webp 768w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata-1024x1024.webp 1024w" sizes="(min-width:1100px) 400px, (min-width:640px) 70vw, 140vw" alt="Bela harmonika vrata između dnevne sobe i trpezarije" width="1024" height="1024" loading="lazy" class="crop-right">
         </a>
         <div class="pillar-body">
           <div class="pillar-top"><h3>Vrata</h3></div>
           <p>Od sigurnosnih ulaznih vrata do kliznih i harmonika rešenja za unutrašnjost, u više boja i dezena.</p>
           <ul class="pillar-list">
-            <li>Sigurnosna vrata</li>
-            <li>Sobna vrata po meri</li>
-            <li>Klizna vrata</li>
-            <li>Harmonika vrata</li>
-            <li>Rolo vrata</li>
-            <li>Prolazi bez vrata</li>
-            <li>Svetlarnici</li>
+            <li><a href="https://odkapijedovrata.rs/vrata/sigurnosna-vrata/">Sigurnosna vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/sobna-vrata/">Sobna vrata po meri</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/sobna-vrata/vrata-sa-staklom/">Klizna vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/harmonika-vrata/">Harmonika vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/rolo-vrata/">Rolo vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/sobna-vrata/prolaz-bez-vrata/">Prolazi bez vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/sobna-vrata/svetlarnici/">Svetlarnici</a></li>
           </ul>
-          <a class="text-link" href="#galerija" data-filter-link="vrata">Pogledajte vrata</a>
+          <div class="pillar-actions">
+            <a class="text-link" href="https://odkapijedovrata.rs/vrata/">Sva vrata</a>
+            <a class="text-link text-link-quiet" href="#galerija" data-filter-link="vrata">Radovi u galeriji</a>
+            <a class="text-link text-link-quiet" href="#kontakt" data-category="Vrata">Ponuda za vrata</a>
+          </div>
         </div>
       </article>
 
       <article class="pillar reveal reveal-d3" id="pvc">
         <a class="pillar-media" href="#galerija" data-filter-link="pvc" aria-label="PVC stolarija: pogledajte radove u galeriji">
-          <img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija-732x1024.webp" alt="Beli PVC prozori i balkonska vrata sa pogledom na dvorište" width="732" height="1024" loading="lazy">
+          <img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija-732x1024.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija-214x300.webp 214w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija-732x1024.webp 732w" sizes="(min-width:1100px) 280px, (min-width:640px) 45vw, 100vw" alt="Beli PVC prozori i balkonska vrata sa pogledom na dvorište" width="732" height="1024" loading="lazy">
         </a>
         <div class="pillar-body">
           <div class="pillar-top"><h3>PVC stolarija</h3></div>
           <p>Prozori i vrata koji dobro zaptivaju, uz roletne i komarnike napravljene po meri vašeg otvora.</p>
           <ul class="pillar-list">
-            <li>PVC prozori i vrata</li>
-            <li>Roletne</li>
-            <li>Komarnici: fiksni, plise, rolo</li>
-            <li>Podprozorske daske</li>
+            <li><a href="https://odkapijedovrata.rs/pvc-stolarija/pvc-prozori-i-vrata/">PVC prozori i vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/pvc-stolarija/roletne/">Roletne</a></li>
+            <li><a href="https://odkapijedovrata.rs/pvc-stolarija/komarnici/">Komarnici: fiksni, plise, rolo</a></li>
+            <li><a href="https://odkapijedovrata.rs/pvc-stolarija/podprozorske-daske/">Podprozorske daske</a></li>
           </ul>
-          <a class="text-link" href="#galerija" data-filter-link="pvc">Pogledajte stolariju</a>
+          <div class="pillar-actions">
+            <a class="text-link" href="https://odkapijedovrata.rs/pvc-stolarija/">Sve o PVC stolariji</a>
+            <a class="text-link text-link-quiet" href="#galerija" data-filter-link="pvc">Radovi u galeriji</a>
+            <a class="text-link text-link-quiet" href="#kontakt" data-category="PVC stolarija">Ponuda za PVC stolariju</a>
+          </div>
         </div>
       </article>
     </div>
@@ -606,7 +685,7 @@ ul{margin:0;padding:0;list-style:none}
   <div class="wrap">
     <div class="section-head">
       <h2 id="galerija-naslov" class="reveal">Galerija radova</h2>
-      <p class="reveal reveal-d1">Izaberite oblast i otvorite fotografiju u punoj veličini. Ostale uzorke kamena, cigle i dezena vrata pogledajte uživo u salonu.</p>
+      <p class="reveal reveal-d1">Izaberite oblast i otvorite fotografiju u većem prikazu. Ostale uzorke kamena, cigle i dezena vrata pogledajte uživo u salonu.</p>
     </div>
 
     <div class="filters" role="group" aria-label="Filtriraj galeriju">
@@ -619,35 +698,35 @@ ul{margin:0;padding:0;list-style:none}
 
     <div class="masonry" id="masonry">
       <figure class="tile" data-cat="kamen">
-        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom.webp" alt="Fasada porodične kuće od prirodnog kamena" width="1200" height="600" loading="lazy"></button>
+        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom-768x384.webp 768w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom.webp 1200w" sizes="(min-width:760px) 30vw, (min-width:381px) 50vw, 100vw" data-full="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kuca-sa-kamenom.webp" alt="Fasada porodične kuće od prirodnog kamena" width="1200" height="600" loading="lazy"></button>
         <figcaption><b>Fasada od prirodnog kamena</b>Kamen</figcaption>
       </figure>
       <figure class="tile" data-cat="metal">
-        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kapija-2.webp" alt="Kovana kapija sa ukrasnim lukom" width="480" height="662" loading="lazy"></button>
+        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kapija-2.webp" data-full="https://odkapijedovrata.rs/wp-content/uploads/2025/07/kapija-2.webp" alt="Kovana kapija sa ukrasnim lukom" width="480" height="662" loading="lazy"></button>
         <figcaption><b>Kovana kapija po meri</b>Kapije i metal</figcaption>
       </figure>
       <figure class="tile" data-cat="kamen">
-        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-1024x1024.webp" alt="Štanglice od prirodnog kamena, travertin lešnik" width="1024" height="1024" loading="lazy"></button>
+        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-768x768.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-300x300.webp 300w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9-768x768.webp 768w" sizes="(min-width:760px) 30vw, (min-width:381px) 50vw, 100vw" data-full="https://odkapijedovrata.rs/wp-content/uploads/2025/07/PRIRODNI-KAMEN-STANGLICE_TRAVERTIN-LESNIK_9.webp" alt="Štanglice od prirodnog kamena, travertin lešnik" width="1024" height="1024" loading="lazy"></button>
         <figcaption><b>Štanglice od prirodnog kamena, travertin lešnik</b>Kamen</figcaption>
       </figure>
       <figure class="tile" data-cat="vrata">
-        <button type="button" class="tile-crop"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata-1024x1024.webp" alt="Bela harmonika vrata" width="1024" height="1024" loading="lazy"></button>
+        <button type="button" class="tile-crop"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata-1024x1024.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata-768x768.webp 768w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata-1024x1024.webp 1024w" sizes="(min-width:760px) 30vw, (min-width:381px) 50vw, 100vw" data-full="https://odkapijedovrata.rs/wp-content/uploads/2025/07/rolo-i-harmonika-vrata.webp" alt="Bela harmonika vrata" width="1024" height="1024" loading="lazy"></button>
         <figcaption><b>Rolo i harmonika vrata</b>Vrata</figcaption>
       </figure>
       <figure class="tile" data-cat="metal">
-        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5-755x1024.webp" alt="Kovani gelender na unutrašnjem stepeništu" width="755" height="1024" loading="lazy"></button>
+        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5-755x1024.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5-221x300.webp 221w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5-755x1024.webp 755w" sizes="(min-width:760px) 30vw, (min-width:381px) 50vw, 100vw" data-full="https://odkapijedovrata.rs/wp-content/uploads/2025/07/gelender-5.webp" alt="Kovani gelender na unutrašnjem stepeništu" width="755" height="1024" loading="lazy"></button>
         <figcaption><b>Kovani gelender za stepenište</b>Kapije i metal</figcaption>
       </figure>
       <figure class="tile" data-cat="kamen">
-        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/zid-u-salonu-bez-fugovanja-1024x1004.webp" alt="Zid u salonu obložen dekorativnim kamenom i ciglom bez fugovanja" width="1024" height="1004" loading="lazy"></button>
+        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/zid-u-salonu-bez-fugovanja-768x753.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/zid-u-salonu-bez-fugovanja-300x294.webp 300w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/zid-u-salonu-bez-fugovanja-768x753.webp 768w" sizes="(min-width:760px) 30vw, (min-width:381px) 50vw, 100vw" data-full="https://odkapijedovrata.rs/wp-content/uploads/2025/07/zid-u-salonu-bez-fugovanja.webp" alt="Zid u salonu obložen dekorativnim kamenom i ciglom bez fugovanja" width="1024" height="1004" loading="lazy"></button>
         <figcaption><b>Dekorativni kamen i cigla bez fugovanja</b>Kamen</figcaption>
       </figure>
       <figure class="tile" data-cat="pvc">
-        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija-732x1024.webp" alt="Beli PVC prozori i balkonska vrata" width="732" height="1024" loading="lazy"></button>
+        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija-732x1024.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija-214x300.webp 214w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija-732x1024.webp 732w" sizes="(min-width:760px) 30vw, (min-width:381px) 50vw, 100vw" data-full="https://odkapijedovrata.rs/wp-content/uploads/2025/07/pvc-stolarija.webp" alt="Beli PVC prozori i balkonska vrata" width="732" height="1024" loading="lazy"></button>
         <figcaption><b>PVC prozori i balkonska vrata</b>PVC stolarija</figcaption>
       </figure>
       <figure class="tile" data-cat="kamen">
-        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/salon-u-obrenovcu.webp" alt="Uzorci dekorativne cigle i kamena na zidu salona u Obrenovcu" width="1600" height="1200" loading="lazy"></button>
+        <button type="button"><img src="https://odkapijedovrata.rs/wp-content/uploads/2025/07/salon-u-obrenovcu-768x576.webp" srcset="https://odkapijedovrata.rs/wp-content/uploads/2025/07/salon-u-obrenovcu-300x225.webp 300w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/salon-u-obrenovcu-768x576.webp 768w, https://odkapijedovrata.rs/wp-content/uploads/2025/07/salon-u-obrenovcu-1024x768.webp 1024w" sizes="(min-width:760px) 30vw, (min-width:381px) 50vw, 100vw" data-full="https://odkapijedovrata.rs/wp-content/uploads/2025/07/salon-u-obrenovcu.webp" alt="Uzorci dekorativne cigle i kamena na zidu salona u Obrenovcu" width="1600" height="1200" loading="lazy"></button>
         <figcaption><b>Uzorci cigle i kamena u salonu</b>Kamen</figcaption>
       </figure>
     </div>
@@ -674,6 +753,32 @@ ul{margin:0;padding:0;list-style:none}
     <p class="lb-caption" id="lb-caption"></p>
   </div>
 </dialog>
+
+<!-- ============ IZDVOJENI PROJEKTI ============
+     Sekcija je skrivena dok u #projects-data ne postoji bar jedan odobren, stvarni projekat.
+     Ne unositi izmišljene projekte, lokacije ni podatke o kupcima. Šema je opisana u TECHNICAL-AUDIT.md. -->
+<section class="projects" id="projekti" aria-labelledby="projekti-naslov" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="projekti-naslov">Izdvojeni projekti</h2>
+      <p>Nekoliko završenih radova, od fasade do ulaznih vrata.</p>
+    </div>
+    <div class="project-grid" id="project-grid"></div>
+  </div>
+</section>
+<template id="project-card">
+  <article class="project">
+    <div class="project-media"><img alt="" loading="lazy"></div>
+    <div class="project-body">
+      <p class="project-cat"></p>
+      <h3 class="project-title"></h3>
+      <p class="project-desc"></p>
+      <p class="project-loc"></p>
+      <a class="text-link project-link" href="#kontakt">Zatražite sličnu ponudu</a>
+    </div>
+  </article>
+</template>
+<script type="application/json" id="projects-data">[]</script>
 
 <!-- ============ KAKO RADIMO ============ -->
 <section class="process" id="kako-radimo" aria-labelledby="proces-naslov">
@@ -751,45 +856,77 @@ ul{margin:0;padding:0;list-style:none}
       <h2 id="kontakt-naslov" class="reveal">Zatražite ponudu</h2>
       <p class="contact-intro reveal reveal-d1">Opišite šta planirate, a mi ćemo vas kontaktirati sa predlogom. Na online upite odgovaramo od 09:00 do 21:00.</p>
 
-      <form class="form reveal reveal-d2" id="upit" novalidate>
-        <div class="form-row">
-          <div class="field">
-            <label for="f-ime">Ime i prezime</label>
-            <input id="f-ime" name="ime" type="text" autocomplete="name" required>
-            <span class="err" aria-live="polite"></span>
+      <form class="form reveal reveal-d2" id="upit" novalidate aria-describedby="form-privacy">
+        <p class="form-demo" id="form-demo" hidden>Demo verzija: slanje upita još nije povezano sa serverom, pa poruka neće biti poslata. Za ponudu nas pozovite na <a href="tel:+381693935090">069 393 50 90</a> ili pišite na <a href="mailto:ironeandstone@gmail.com">ironeandstone@gmail.com</a>.</p>
+
+        <fieldset class="form-group">
+          <legend>Vaši podaci</legend>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-ime">Ime i prezime</label>
+              <input id="f-ime" name="ime" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-ime">
+              <span class="err" id="e-ime"></span>
+            </div>
+            <div class="field">
+              <label for="f-tel">Telefon</label>
+              <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="06x xxx xx xx" required maxlength="25" aria-describedby="e-tel">
+              <span class="err" id="e-tel"></span>
+            </div>
           </div>
-          <div class="field">
-            <label for="f-tel">Telefon</label>
-            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="06x xxx xx xx" required>
-            <span class="err" aria-live="polite"></span>
-          </div>
-        </div>
-        <div class="form-row">
           <div class="field">
             <label for="f-email">Email <span class="opt">(opciono)</span></label>
-            <input id="f-email" name="email" type="email" autocomplete="email">
-            <span class="err" aria-live="polite"></span>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email">
+            <span class="err" id="e-email"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend>O projektu</legend>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-kat">Kategorija</label>
+              <select id="f-kat" name="kategorija" required aria-describedby="e-kat">
+                <option value="" selected disabled>Izaberite kategoriju</option>
+                <option>Kamen</option>
+                <option>Metal i gvožđe</option>
+                <option>Vrata</option>
+                <option>PVC stolarija</option>
+                <option>Više kategorija</option>
+              </select>
+              <span class="err" id="e-kat"></span>
+            </div>
+            <div class="field">
+              <label for="f-lok">Mesto projekta</label>
+              <input id="f-lok" name="lokacija" type="text" autocomplete="address-level2" placeholder="Na primer: Obrenovac" required maxlength="100" aria-describedby="e-lok">
+              <span class="err" id="e-lok"></span>
+            </div>
           </div>
           <div class="field">
-            <label for="f-kat">Kategorija</label>
-            <select id="f-kat" name="kategorija">
-              <option>Kamen</option>
-              <option>Metal i gvožđe</option>
-              <option>Vrata</option>
-              <option>PVC stolarija</option>
-              <option>Više kategorija</option>
-            </select>
+            <label for="f-dim">Okvirne dimenzije <span class="opt">(opciono)</span></label>
+            <input id="f-dim" name="dimenzije" type="text" placeholder="Na primer: kapija 4 × 1,8 m ili 25 m² fasade" maxlength="120">
           </div>
+          <div class="field">
+            <label for="f-poruka">Opis projekta</label>
+            <textarea id="f-poruka" name="poruka" rows="4" placeholder="Šta planirate, materijal, boja, rok" required maxlength="3000" aria-describedby="e-poruka"></textarea>
+            <span class="err" id="e-poruka"></span>
+          </div>
+          <div class="field field-file" id="field-file" hidden>
+            <label for="f-prilog">Fotografija ili skica <span class="opt">(opciono, JPG, PNG ili WebP do 5 MB)</span></label>
+            <input id="f-prilog" name="prilog" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="e-prilog">
+            <span class="err" id="e-prilog"></span>
+          </div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-web">Ne popunjavajte ovo polje</label>
+          <input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <div class="field">
-          <label for="f-poruka">Poruka</label>
-          <textarea id="f-poruka" name="poruka" rows="4" placeholder="Na primer: kovana kapija širine 4 m za kuću u Obrenovcu"></textarea>
-        </div>
+
         <div class="form-foot">
-          <button class="btn btn-bronze" type="submit">Pošaljite upit</button>
-          <p class="form-note">Podatke koristimo samo da bismo vam odgovorili na upit.</p>
+          <button class="btn btn-bronze" type="submit" id="f-submit"><span class="btn-label">Pošaljite upit</span></button>
+          <p class="form-note" id="form-privacy">Podatke koristimo samo da bismo odgovorili na vaš upit. Više u <a href="politika-privatnosti.html">politici privatnosti</a>.</p>
         </div>
-        <p class="form-status" id="form-status" role="status"></p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
       </form>
     </div>
 
@@ -836,39 +973,39 @@ ul{margin:0;padding:0;list-style:none}
       </div>
       <nav class="footer-cols" aria-label="Ponuda">
         <div>
-          <h3>Kamen</h3>
+          <h3><a href="https://odkapijedovrata.rs/kamen/">Kamen</a></h3>
           <ul>
-            <li><a href="#kamen">Prirodni lomljeni kamen</a></li>
-            <li><a href="#kamen">Štanglice od prirodnog kamena</a></li>
-            <li><a href="#kamen">Dekorativni kamen i cigla</a></li>
-            <li><a href="#kamen">Biber crep</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/prirodni-kamen-lomljeni/">Prirodni lomljeni kamen</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/prirodni-kamen-stanglice/">Štanglice od prirodnog kamena</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/dekorativni-kamen-i-cigla/">Dekorativni kamen i cigla</a></li>
+            <li><a href="https://odkapijedovrata.rs/kamen/biber-crep-2/">Biber crep</a></li>
           </ul>
         </div>
         <div>
-          <h3>Metal i gvožđe</h3>
+          <h3><a href="https://odkapijedovrata.rs/metal-gvozde/">Metal i gvožđe</a></h3>
           <ul>
-            <li><a href="#metal">Kapije i kovane ograde</a></li>
-            <li><a href="#metal">Gelenderi</a></li>
-            <li><a href="#metal">Nameštaj od metala</a></li>
-            <li><a href="#metal">Pregradni zidovi</a></li>
+            <li><a href="https://odkapijedovrata.rs/metal-gvozde/kapije-i-kovane-ograde/">Kapije i kovane ograde</a></li>
+            <li><a href="https://odkapijedovrata.rs/metal-gvozde/elementi-od-gvozda/">Elementi od gvožđa</a></li>
+            <li><a href="https://odkapijedovrata.rs/metal-gvozde/namestaj-od-metala-gvozda/">Nameštaj od metala</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/vrata-od-metala-i-pregradni-zidovi/">Metalna vrata i pregradni zidovi</a></li>
           </ul>
         </div>
         <div>
-          <h3>Vrata</h3>
+          <h3><a href="https://odkapijedovrata.rs/vrata/">Vrata</a></h3>
           <ul>
-            <li><a href="#vrata">Sigurnosna vrata</a></li>
-            <li><a href="#vrata">Sobna vrata po meri</a></li>
-            <li><a href="#vrata">Klizna i harmonika vrata</a></li>
-            <li><a href="#vrata">Svetlarnici</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/sigurnosna-vrata/">Sigurnosna vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/sobna-vrata/">Sobna vrata po meri</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/harmonika-vrata/">Harmonika vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/vrata/sobna-vrata/svetlarnici/">Svetlarnici</a></li>
           </ul>
         </div>
         <div>
-          <h3>PVC stolarija</h3>
+          <h3><a href="https://odkapijedovrata.rs/pvc-stolarija/">PVC stolarija</a></h3>
           <ul>
-            <li><a href="#pvc">PVC prozori i vrata</a></li>
-            <li><a href="#pvc">Roletne</a></li>
-            <li><a href="#pvc">Komarnici</a></li>
-            <li><a href="#pvc">Podprozorske daske</a></li>
+            <li><a href="https://odkapijedovrata.rs/pvc-stolarija/pvc-prozori-i-vrata/">PVC prozori i vrata</a></li>
+            <li><a href="https://odkapijedovrata.rs/pvc-stolarija/roletne/">Roletne</a></li>
+            <li><a href="https://odkapijedovrata.rs/pvc-stolarija/komarnici/">Komarnici</a></li>
+            <li><a href="https://odkapijedovrata.rs/pvc-stolarija/podprozorske-daske/">Podprozorske daske</a></li>
           </ul>
         </div>
       </nav>
@@ -891,10 +1028,21 @@ ul{margin:0;padding:0;list-style:none}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10.2 9.3v5.4l4.6-2.7-4.6-2.7Z" fill="currentColor"/></svg>
         </a>
       </div>
-      <p>© <span id="godina">2026</span> Od kapije do vrata</p>
+      <p>© <span id="godina">2026</span> Od kapije do vrata · <a href="politika-privatnosti.html">Politika privatnosti</a></p>
     </div>
   </div>
 </footer>
+
+<nav class="action-bar" id="action-bar" aria-label="Brzi kontakt">
+  <a class="ab-btn ab-call" href="tel:+381693935090">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 6.7 6.7l1.4-2.2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg>
+    Pozovite
+  </a>
+  <a class="ab-btn ab-offer" href="#kontakt">Ponuda</a>
+</nav>
+
+<script src="site-config.js"></script>
+<script src="inquiry-validation.js"></script>
 
 <script>
 (function(){
@@ -1013,8 +1161,15 @@ ul{margin:0;padding:0;list-style:none}
     visible = tiles.filter(function(t){ return !t.hidden; });
     current = (i + visible.length) % visible.length;
     var img = visible[current].querySelector("img");
+    var full = img.getAttribute("data-full");
+    var shownIndex = current;
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt;
+    if(full && full !== lbImg.src){
+      var hi = new Image();
+      hi.onload = function(){ if(current === shownIndex && lb.open) lbImg.src = full; };
+      hi.src = full;
+    }
     lbCap.textContent = visible[current].querySelector("figcaption b").textContent;
     lbCount.textContent = (current + 1) + " / " + visible.length;
   }
@@ -1050,31 +1205,183 @@ ul{margin:0;padding:0;list-style:none}
     touchX = null;
   });
 
-  /* Kontakt forma: provera i potvrda bez slanja (predlog sajta) */
+  /* Izdvojeni projekti: prikazuju se samo ako u #projects-data postoji odobren projekat */
+  (function(){
+    var data = [];
+    try { data = JSON.parse(document.getElementById("projects-data").textContent || "[]"); } catch(err){ data = []; }
+    data = data.filter(function(p){ return p && p.approved === true && p.image && p.image.src && p.title; });
+    if(!data.length) return;
+    var grid = document.getElementById("project-grid");
+    var tpl = document.getElementById("project-card");
+    data.slice(0, 6).forEach(function(p){
+      var card = tpl.content.firstElementChild.cloneNode(true);
+      var img = card.querySelector("img");
+      img.src = p.image.src;
+      if(p.image.srcset) img.srcset = p.image.srcset;
+      img.sizes = "(min-width:960px) 30vw, (min-width:640px) 45vw, 100vw";
+      img.alt = p.image.alt || "";
+      if(p.image.width) img.width = p.image.width;
+      if(p.image.height) img.height = p.image.height;
+      card.querySelector(".project-cat").textContent = p.category || "";
+      card.querySelector(".project-title").textContent = p.title;
+      card.querySelector(".project-desc").textContent = p.description || "";
+      var loc = card.querySelector(".project-loc");
+      if(p.location) loc.textContent = p.location; else loc.remove();
+      var link = card.querySelector(".project-link");
+      if(p.formCategory) link.setAttribute("data-category", p.formCategory);
+      grid.appendChild(card);
+    });
+    var section = document.getElementById("projekti");
+    section.hidden = false;
+    section.querySelectorAll(".section-head h2, .section-head p, .project").forEach(function(el){ el.classList.add("reveal"); if(io) io.observe(el); else el.classList.add("in"); });
+  })();
+
+  /* Kontakt forma: slanje na server; uspeh se prikazuje samo kada server potvrdi prijem */
   var form = document.getElementById("upit");
   var status = document.getElementById("form-status");
-  function setErr(input, msg){
+  var submitBtn = document.getElementById("f-submit");
+  var submitLabel = submitBtn.querySelector(".btn-label");
+  var cfg = window.SITE_CONFIG || {};
+  var V = window.InquiryValidation;
+  var endpoint = typeof cfg.inquiryEndpoint === "string" ? cfg.inquiryEndpoint.trim() : "";
+  var demoMode = !endpoint;
+  var uploadsOn = !demoMode && cfg.uploadsEnabled === true;
+  var startedAt = Date.now();
+  var busy = false;
+  var FIELDS = { ime:"f-ime", telefon:"f-tel", email:"f-email", kategorija:"f-kat", lokacija:"f-lok", poruka:"f-poruka", prilog:"f-prilog" };
+  var fileInput = document.getElementById("f-prilog");
+
+  if(demoMode) document.getElementById("form-demo").hidden = false;
+  if(uploadsOn) document.getElementById("field-file").hidden = false;
+  else fileInput.disabled = true;
+
+  function setErr(name, msg){
+    var input = document.getElementById(FIELDS[name]);
+    if(!input) return;
     var field = input.closest(".field");
     field.classList.toggle("invalid", !!msg);
-    field.querySelector(".err").textContent = msg || "";
-    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    var err = field.querySelector(".err");
+    if(err) err.textContent = msg || "";
+    if(msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
   }
+  function clearErrs(){ Object.keys(FIELDS).forEach(function(n){ setErr(n, ""); }); }
+  function setStatus(kind, html){
+    status.className = "form-status" + (kind ? " is-" + kind : "");
+    status.innerHTML = html || "";
+    if(html) status.focus({preventScroll:false});
+  }
+  function setBusy(on){
+    busy = on;
+    submitBtn.disabled = on;
+    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+    submitLabel.textContent = on ? "Šaljemo upit…" : "Pošaljite upit";
+  }
+  Object.keys(FIELDS).forEach(function(n){
+    var el = document.getElementById(FIELDS[n]);
+    if(el) el.addEventListener(el.tagName === "SELECT" || el.type === "file" ? "change" : "input", function(){ if(el.closest(".field").classList.contains("invalid")) setErr(n, ""); });
+  });
+
+  /* Linkovi „Ponuda za …“ unapred biraju kategoriju u formi */
+  document.querySelectorAll("[data-category]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var sel = document.getElementById("f-kat");
+      if(V.CATEGORIES.indexOf(a.dataset.category) !== -1){ sel.value = a.dataset.category; setErr("kategorija", ""); }
+    });
+  });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest(".project-link[data-category]");
+    if(a){ document.getElementById("f-kat").value = a.dataset.category; }
+  });
+
+  var CONTACT = 'Pozovite nas na <a href="tel:+381693935090">069 393 50 90</a> ili pišite na <a href="mailto:ironeandstone@gmail.com">ironeandstone@gmail.com</a>.';
+
+  function readFile(file){
+    return new Promise(function(resolve, reject){
+      var r = new FileReader();
+      r.onload = function(){ var s = String(r.result); resolve(s.slice(s.indexOf(",") + 1)); };
+      r.onerror = function(){ reject(r.error); };
+      r.readAsDataURL(file);
+    });
+  }
+
   form.addEventListener("submit", function(e){
     e.preventDefault();
-    var ime = form.elements.ime, tel = form.elements.telefon, mail = form.elements.email;
-    var badIme = ime.value.trim().length < 2;
-    var badTel = tel.value.replace(/\D/g, "").length < 8;
-    var badMail = !!mail.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim());
-    setErr(ime, badIme ? "Unesite ime i prezime." : "");
-    setErr(tel, badTel ? "Unesite broj telefona na koji možemo da vas pozovemo." : "");
-    setErr(mail, badMail ? "Proverite email adresu." : "");
-    if(badIme || badTel || badMail){ status.textContent = ""; status.classList.remove("ok"); form.querySelector(".invalid input").focus(); return; }
+    if(busy) return;
+    var el = form.elements;
+    var data = {
+      ime: el.ime.value, telefon: el.telefon.value, email: el.email.value,
+      kategorija: el.kategorija.value, lokacija: el.lokacija.value,
+      dimenzije: el.dimenzije.value, poruka: el.poruka.value,
+      website: el.website.value, startedAt: startedAt
+    };
+    var file = uploadsOn && fileInput.files && fileInput.files[0];
+    var preErr = {};
+    if(file){
+      if(V.IMAGE_TYPES.indexOf(file.type) === -1) preErr.prilog = "Dozvoljeni su JPG, PNG i WebP.";
+      else if(file.size > V.MAX_ATTACHMENT_BYTES) preErr.prilog = "Fotografija je veća od 5 MB.";
+    }
+    var res = V.validate(data, { uploadsEnabled: uploadsOn, skipTiming: true });
+    var errors = Object.assign({}, res.errors, preErr);
+    clearErrs();
+    Object.keys(errors).forEach(function(n){ setErr(n, errors[n]); });
+    var names = Object.keys(errors);
+    if(names.length){
+      setStatus("error", names.length === 1 ? "Proverite označeno polje." : "Proverite označena polja (" + names.length + ").");
+      var first = Object.keys(FIELDS).filter(function(n){ return errors[n]; })[0];
+      document.getElementById(FIELDS[first]).focus();
+      return;
+    }
+    if(demoMode){
+      setStatus("warn", "<strong>Upit nije poslat.</strong> Ovo je demo verzija sajta i forma još nije povezana sa serverom. " + CONTACT);
+      return;
+    }
 
-    form.reset();
-    [ime, tel, mail].forEach(function(i){ setErr(i, ""); });
-    status.textContent = "Hvala na upitu! Ovo je interaktivni predlog sajta. Na gotovom sajtu poruka stiže direktno na ironeandstone@gmail.com.";
-    status.classList.add("ok");
+    setBusy(true);
+    setStatus("", "");
+    var ctrl = "AbortController" in window ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 25000) : null;
+    (file ? readFile(file).then(function(b64){ data.prilog = { name: file.name, type: file.type, data: b64 }; }) : Promise.resolve())
+    .then(function(){
+      return fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+    })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { r: r, j: j }; }); })
+    .then(function(x){
+      if(x.r.ok && x.j && x.j.ok === true){
+        form.reset();
+        clearErrs();
+        startedAt = Date.now();
+        setStatus("ok", "<strong>Hvala, upit je primljen.</strong> Javićemo vam se na broj koji ste ostavili. Na online upite odgovaramo od 09:00 do 21:00.");
+        return;
+      }
+      if(x.r.status === 422 && x.j && x.j.errors){
+        Object.keys(x.j.errors).forEach(function(n){ setErr(n, x.j.errors[n]); });
+        setStatus("error", "Proverite označena polja.");
+        return;
+      }
+      if(x.r.status === 429){
+        setStatus("error", "<strong>Upit nije poslat.</strong> Poslato je više upita za kratko vreme, pokušajte ponovo za nekoliko minuta. " + CONTACT);
+        return;
+      }
+      throw new Error("HTTP " + x.r.status);
+    })
+    .catch(function(){
+      setStatus("error", "<strong>Upit nije poslat.</strong> Došlo je do greške u vezi sa serverom. Pokušajte ponovo ili nas kontaktirajte direktno. " + CONTACT);
+    })
+    .then(function(){ if(timer) clearTimeout(timer); setBusy(false); });
   });
+
+  /* Mobilna traka: sklanja se kada je forma na ekranu i kada je meni otvoren */
+  var bar = document.getElementById("action-bar");
+  if(bar && "IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ bar.classList.toggle("is-hidden", en.isIntersecting); });
+    }, { rootMargin: "0px 0px -20% 0px" }).observe(document.getElementById("kontakt"));
+  }
 
   document.getElementById("godina").textContent = new Date().getFullYear();
 })();

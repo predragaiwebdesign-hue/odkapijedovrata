@@ -8,25 +8,36 @@ Ovo je predlog dizajna, a ne zvanični sajt. Zvanični sajt je [odkapijedovrata.
 
 ## Sadržaj
 
-Sajt je jedan statički fajl, `index.html`, bez build koraka i bez zavisnosti:
+| Fajl | Namena |
+|---|---|
+| `index.html` | Početna strana (CSS i JS u fajlu, bez frameworka) |
+| `site-config.js` | Javna podešavanja forme; prazan endpoint znači demo režim |
+| `inquiry-validation.js` | Pravila provere upita, ista za pregledač i server |
+| `politika-privatnosti.html` | **Nacrt** politike privatnosti, čeka proveru vlasnika i pravnika |
+| `server/`, `api/` | Prijem upita (Resend ili lokalni outbox), Vercel funkcija, lokalni dev server |
+| `scripts/build-production.mjs` | Produkcijski build u `dist/` (index, follow, canonical, sitemap, lokalne slike) |
+| `tests/` | Automatski testovi (`npm test`) |
+| `seo-url-map.csv` | Sve postojeće adrese produkcionog sajta i šta se sa njima dešava |
 
-- CSS i JavaScript su u samom fajlu
-- fontovi se učitavaju sa Google Fonts (Playfair Display i Manrope)
-- fotografije se učitavaju direktno sa `odkapijedovrata.rs`
+Dokumentacija: [TECHNICAL-AUDIT.md](TECHNICAL-AUDIT.md), [TEST-REPORT.md](TEST-REPORT.md), [DEPLOYMENT-GUIDE.md](DEPLOYMENT-GUIDE.md).
 
-Sekcije: zaglavlje sa menijem, hero, ponuda (kamen, metal i gvožđe, vrata, PVC stolarija), galerija sa filterom i uvećanim prikazom, način rada, salon i kontakt forma.
-
-Kontakt forma ne šalje poruke: proverava polja i prikazuje potvrdu, jer je ovo predlog.
+Na GitHub Pages forma radi u **demo režimu**: proverava polja, ali ne šalje upit i to jasno piše. Nikad ne prikazuje lažnu potvrdu.
 
 ## Pokretanje lokalno
 
-Dovoljno je otvoriti `index.html` u pregledaču. Za prikaz bliži stvarnom serveru:
+Statički (demo režim):
 
 ```powershell
 python -m http.server 8000
 ```
 
-pa otvoriti http://localhost:8000.
+Sa prijemom upita (potreban Node 18+; u `.env` stavite `INQUIRY_PROVIDER=outbox`):
+
+```powershell
+npm run dev
+```
+
+pa otvorite http://127.0.0.1:8787.
 
 ## Objavljivanje na GitHub Pages
 
@@ -35,7 +46,7 @@ pa otvoriti http://localhost:8000.
 3. Pod **Source** izaberite **Deploy from a branch**, granu `main` i fasciklu `/ (root)`, pa sačuvajte.
 4. Posle minut-dva sajt je na adresi `https://<korisničko-ime>.github.io/<ime-repozitorijuma>/`.
 
-Strana ima oznaku `noindex`, da je pretraživači ne bi prikazivali umesto zvaničnog sajta. Kada predlog postane pravi sajt, tu oznaku treba ukloniti iz `index.html`.
+Strana ima oznaku `noindex`, da je pretraživači ne bi prikazivali umesto zvaničnog sajta. Oznaku ne treba brisati ručno: produkcijski build (`npm run build`) pravi verziju za indeksiranje u `dist/`. Vidi [DEPLOYMENT-GUIDE.md](DEPLOYMENT-GUIDE.md).
 
 ## Kontakt
 
